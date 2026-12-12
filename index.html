@@ -315,15 +315,18 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;m
 
 <div id="start">
   <div class="panel">
-    <h1>لعبة الاختياري — من ٢ إلى ٦ متنافسين</h1>
+    <h1>لعبة الاختياري — من ١ إلى ٨ متنافسين</h1>
     <div class="sub">اختار عدد المتنافسين واكتب أسماءهم، وبعدين ابدأ. اللعبة دور ورا دور، من غير مؤقت، وبعد كل إجابة غلط يظهر تعليق قصير.</div>
     <div class="counts" id="pcounts">
       <span class="lbl">عدد المتنافسين:</span>
+      <button class="seg" data-p="1">١</button>
       <button class="seg" data-p="2">٢</button>
       <button class="seg" data-p="3">٣</button>
       <button class="seg on" data-p="4">٤</button>
       <button class="seg" data-p="5">٥</button>
       <button class="seg" data-p="6">٦</button>
+      <button class="seg" data-p="7">٧</button>
+      <button class="seg" data-p="8">٨</button>
     </div>
     <div id="modes" class="counts">
       <span class="lbl">طريقة اللعب:</span>
@@ -421,7 +424,7 @@ function musicOn(){
 function musicOff(){ AU.music=false; if(AU.timer){clearInterval(AU.timer); AU.timer=null;} }
 
 /* ================= state ================= */
-const ACC = ['#22d3ee','#fb7185','#a3e635','#fbbf24','#a78bfa','#34d399'];
+const ACC = ['#22d3ee','#fb7185','#a3e635','#fbbf24','#a78bfa','#34d399','#f472b6','#fb923c'];
 const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 const ar = n => String(n).replace(/[0-9]/g, d => AR[+d]);
 const initial = s => { s = (s||'').trim(); return s ? s[0] : '؟'; };
@@ -442,8 +445,8 @@ function seedShuffle(arr, seed){
 function buildStart(){
   const box = document.getElementById('names');
   box.innerHTML = '';
-  const DEF = ['','','','','',''];
-  for(let i=0;i<6;i++){
+  const DEF = ['جاسي','رودى','سمر','أحمد','لاعب 5','لاعب 6','لاعب 7','لاعب 8'];
+  for(let i=0;i<8;i++){
     const d = document.createElement('div');
     d.className='nfield'; d.style.setProperty('--ac', ACC[i]);
     d.innerHTML = '<span class="av" data-i="'+i+'">'+ar(i+1)+'</span>' +
